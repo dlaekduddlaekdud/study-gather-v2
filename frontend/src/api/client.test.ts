@@ -94,15 +94,18 @@ describe('apiRequest', () => {
         Authorization: 'Bearer access-token',
       },
       body: JSON.stringify({ title: '테스트 스터디' }),
+      signal: expect.any(AbortSignal),
     })
   })
 
   it('배포 환경에서는 API 기본 주소를 요청 경로 앞에 붙인다', async () => {
-    const fetchMock = vi.fn().mockResolvedValue(jsonResponse({
-      success: true,
-      message: '조회 성공',
-      data: { id: 3 },
-    }))
+    const fetchMock = vi.fn()
+      .mockResolvedValueOnce(jsonResponse({ success: true, data: [] }))
+      .mockResolvedValue(jsonResponse({
+        success: true,
+        message: '조회 성공',
+        data: { id: 3 },
+      }))
     vi.stubGlobal('fetch', fetchMock)
     vi.stubEnv('VITE_API_BASE_URL', 'https://study-gather-backend.onrender.com/')
 
@@ -113,6 +116,7 @@ describe('apiRequest', () => {
       {
         headers: {},
         body: undefined,
+        signal: expect.any(AbortSignal),
       },
     )
   })
