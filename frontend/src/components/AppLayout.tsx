@@ -1,5 +1,6 @@
 import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom'
 import { useAuth } from '../auth/AuthContext'
+import { ServerConnectionNotice } from './ServerConnectionNotice'
 
 export function AppLayout() {
   const { user, logout } = useAuth()
@@ -35,7 +36,10 @@ export function AppLayout() {
           )}
         </nav>
       </header>
-      <main className="main-content"><Outlet /></main>
+      <main className="main-content">
+        <ServerConnectionNotice />
+        <Outlet />
+      </main>
       <footer className="site-footer">함께 배우고 성장하는 스터디 커뮤니티</footer>
     </div>
   )

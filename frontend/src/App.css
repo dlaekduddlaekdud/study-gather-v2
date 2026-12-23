@@ -8,6 +8,10 @@
 .nav-button { padding: 0; border: 0; background: none; color: #596174; cursor: pointer; font-weight: 600; }
 .nav-cta { padding: 10px 17px; border-radius: 9px; color: white !important; background: var(--blue); }
 .main-content { flex: 1; }
+.server-notice { margin: 20px clamp(24px, 6vw, 88px) 0; padding: 18px 22px; color: var(--navy); background: #eef3ff; border: 1px solid #cad6fa; border-radius: 12px; line-height: 1.7; }
+.server-notice p { margin: 5px 0 0; font-size: 14px; }
+.server-notice--error { background: #fff7ed; border-color: #fed7aa; }
+.server-notice .primary-button { margin-top: 12px; }
 .site-footer { padding: 30px; text-align: center; color: #8790a2; font-size: 13px; border-top: 1px solid var(--line); background: white; }
 
 .hero-section { min-height: calc(100vh - 138px); padding: clamp(68px, 10vw, 126px) clamp(24px, 9vw, 140px) 70px; background: radial-gradient(circle at 75% 25%, #e8edff 0, transparent 30%), linear-gradient(135deg, #fff 0%, #f7f9ff 55%, #eef3ff 100%); }
