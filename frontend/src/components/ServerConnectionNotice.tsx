@@ -17,7 +17,7 @@ export function ServerConnectionNotice() {
     return (
       <aside className="server-notice server-notice--error" role="alert">
         <strong>서버 연결이 예상보다 오래 걸리고 있어요.</strong>
-        <p>잠시 후 다시 연결해 주세요. 새로고침하면 입력 중인 내용은 초기화됩니다.</p>
+        <p>스터디 목록은 서버가 준비되면 자동으로 표시됩니다. 다른 화면은 새로고침해 주세요. 입력 중인 내용은 초기화됩니다.</p>
         <button className="primary-button" type="button" onClick={() => window.location.reload()}>
           새로고침해 다시 연결
         </button>

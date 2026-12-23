@@ -28,8 +28,11 @@ function isReadyPayload(payload: unknown): boolean {
 }
 
 async function checkServer(): Promise<void> {
-  updateStatus('checking')
-  const noticeTimer = setTimeout(() => updateStatus('waking'), 5_000)
+  // 재확인 중에 지연 안내가 사라졌다 나타나지 않도록 준비될 때까지 유지한다.
+  if (status !== 'error') updateStatus('checking')
+  const noticeTimer = setTimeout(() => {
+    if (status === 'checking') updateStatus('waking')
+  }, 5_000)
   const deadline = Date.now() + 120_000
 
   try {

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { ApiError } from '../api/client'
-import { getOpenStudies, type StudySummary } from '../api/studies'
+import { loadOpenStudies } from '../api/openStudiesLoader'
+import type { StudySummary } from '../api/studies'
 import { StudyCard } from '../components/StudyCard'
 
 type StudyListState =
@@ -23,7 +24,7 @@ export function StudyListPage() {
   useEffect(() => {
     const controller = new AbortController()
 
-    getOpenStudies(controller.signal)
+    loadOpenStudies(controller.signal)
       .then((studies) => setState({ status: 'success', studies }))
       .catch((error: unknown) => {
         if (error instanceof DOMException && error.name === 'AbortError') {

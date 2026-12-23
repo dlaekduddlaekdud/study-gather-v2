@@ -31,6 +31,10 @@ export async function apiRequest<T>(path: string, options: RequestOptions = {}):
     if (error instanceof DOMException && error.name === 'TimeoutError') {
       throw new ApiError('서버 응답이 늦어지고 있습니다. 저장 작업은 반영 여부를 먼저 확인해 주세요.', 408)
     }
+    // fetch는 연결 실패를 TypeError로 던지므로 서버 연결 오류로 통일한다.
+    if (error instanceof TypeError) {
+      throw new ApiError('서버와 연결이 끊어졌습니다. 잠시 후 다시 시도해 주세요.', 503)
+    }
     throw error
   }
 }
