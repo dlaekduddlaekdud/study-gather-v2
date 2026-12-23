@@ -1,7 +1,7 @@
 import { ApiError } from './client'
+import { nextRetryDelay } from './serverAvailability'
 import { getOpenStudies, type StudySummary } from './studies'
 
-const RETRY_DELAY_MS = 3_000
 const UNAVAILABLE_STATUSES = [408, 502, 503, 504]
 
 function isServerUnavailable(error: unknown): boolean {
@@ -17,7 +17,7 @@ function waitBeforeRetry(signal: AbortSignal): Promise<void> {
     const timer = setTimeout(() => {
       signal.removeEventListener('abort', cancel)
       resolve()
-    }, RETRY_DELAY_MS)
+    }, nextRetryDelay())
     signal.addEventListener('abort', cancel, { once: true })
   })
 }

@@ -70,6 +70,37 @@ describe('첫 접속 서버 준비', () => {
     ])
   })
 
+  it('실패할수록 재시도 간격을 늘리고 30초를 넘기지 않는다', async () => {
+    const startedAt = Date.now()
+    const requestedAt: number[] = []
+    vi.stubGlobal('fetch', vi.fn().mockImplementation(async () => {
+      requestedAt.push((Date.now() - startedAt) / 1_000)
+      throw new TypeError('Failed to fetch')
+    }))
+    const { waitForServer } = await import('./serverAvailability')
+    const outcome = waitForServer().catch((error: unknown) => error)
+
+    await vi.advanceTimersByTimeAsync(120_000)
+    expect(await outcome).toBeInstanceOf(Error)
+    expect(requestedAt).toEqual([0, 3, 9, 21, 45, 75, 105])
+  })
+
+  it('응답이 늦어도 1분까지는 요청을 끊지 않고 기다린다', async () => {
+    const fetchMock = vi.fn().mockImplementation((_url: string, options: RequestInit) =>
+      new Promise<Response>((resolve, reject) => {
+        setTimeout(() => resolve(readyResponse()), 50_000)
+        options.signal?.addEventListener('abort', () => reject(options.signal?.reason), { once: true })
+      }))
+    vi.stubGlobal('fetch', fetchMock)
+    const { waitForServer, getServerStatus } = await import('./serverAvailability')
+    const outcome = waitForServer()
+
+    await vi.advanceTimersByTimeAsync(50_000)
+    await outcome
+    expect(getServerStatus()).toBe('ready')
+    expect(fetchMock).toHaveBeenCalledTimes(1)
+  })
+
   it('네트워크 오류가 지속되면 2분 안에 종료하고 이후 다시 연결할 수 있다', async () => {
     const fetchMock = vi.fn().mockRejectedValue(new TypeError('Failed to fetch'))
     vi.stubGlobal('fetch', fetchMock)
