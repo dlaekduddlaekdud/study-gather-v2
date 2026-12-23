@@ -148,6 +148,24 @@ class ApprovalRaceConditionTest {
         );
     }
 
+    @Test
+    void closeKeepsApprovedCountWhenApprovalOverlaps() throws Exception {
+        Answer<Object> pauseAfterFirstRead = pauseAfterFirstRead(studyRepository);
+        doAnswer(pauseAfterFirstRead).when(studyRepository).findById(studyId);
+        doAnswer(pauseAfterFirstRead).when(studyRepository).findByIdForUpdate(studyId);
+
+        Future<?> close = executor.submit(() -> studyService.closeStudy(ownerId, studyId));
+        Future<?> approve = approveWhilePaused("studies", studyId);
+
+        close.get(TIMEOUT_SECONDS, TimeUnit.SECONDS);
+        approve.get(TIMEOUT_SECONDS, TimeUnit.SECONDS);
+
+        assertAll(
+                () -> assertEquals("CLOSED", findStudyColumn("status", String.class)),
+                this::assertApprovedCountMatchesMembers
+        );
+    }
+
     private void assertApprovedCountMatchesMembers() {
         int memberCount = studyMemberRepository.findAllByStudyId(studyId).size();
         assertAll(

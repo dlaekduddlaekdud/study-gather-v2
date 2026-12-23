@@ -110,7 +110,7 @@ public class StudyService {
 
     @Transactional
     public StudyResponse closeStudy(Long userId, Long studyId) {
-        Study study = getStudyEntity(studyId);
+        Study study = getStudyForUpdate(studyId);
         validateOwner(study, userId);
         study.close();
 
