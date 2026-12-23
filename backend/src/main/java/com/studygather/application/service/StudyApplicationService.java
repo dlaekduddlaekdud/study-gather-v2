@@ -108,8 +108,8 @@ public class StudyApplicationService {
 
     @Transactional
     public ApplicationResponse cancelApplication(Long userId, Long applicationId) {
-        StudyApplication application = applicationRepository.findById(applicationId)
-                .orElseThrow(ApplicationNotFoundException::new);
+        // 승인과 겹쳤을 때 오래된 PENDING 상태로 덮어쓰지 않도록 승인과 같은 행을 잠근다.
+        StudyApplication application = findApplicationForUpdate(applicationId);
 
         if (!application.isAppliedBy(userId)) {
             throw new ApplicationApplicantRequiredException();

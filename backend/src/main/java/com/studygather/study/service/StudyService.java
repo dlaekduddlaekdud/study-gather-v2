@@ -96,7 +96,7 @@ public class StudyService {
             Long studyId,
             UpdateStudyRequest request
     ) {
-        Study study = getStudyEntity(studyId);
+        Study study = getStudyForUpdate(studyId);
         validateOwner(study, userId);
         study.update(
                 request.title(),
@@ -110,7 +110,7 @@ public class StudyService {
 
     @Transactional
     public StudyResponse closeStudy(Long userId, Long studyId) {
-        Study study = getStudyEntity(studyId);
+        Study study = getStudyForUpdate(studyId);
         validateOwner(study, userId);
         study.close();
 
@@ -119,6 +119,12 @@ public class StudyService {
 
     private Study getStudyEntity(Long studyId) {
         return studyRepository.findById(studyId)
+                .orElseThrow(StudyNotFoundException::new);
+    }
+
+    // 승인과 겹쳤을 때 오래된 승인 인원으로 덮어쓰지 않도록 승인과 같은 행을 잠근다.
+    private Study getStudyForUpdate(Long studyId) {
+        return studyRepository.findByIdForUpdate(studyId)
                 .orElseThrow(StudyNotFoundException::new);
     }
 
