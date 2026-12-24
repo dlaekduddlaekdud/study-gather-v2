@@ -2,15 +2,16 @@
 
 ## 한 줄 소개
 
-팀 프로젝트 v1의 API 통합 실패를 코드 단위로 진단하고, 같은 도메인을 Java/Spring 개인 프로젝트로
+팀 프로젝트 v1의 API 불일치 문제를 코드 단위로 진단하고, 같은 도메인을 Java/Spring 개인 프로젝트로
 다시 설계해 **계약 자동화·트랜잭션·동시성·CI·배포까지 검증한 스터디 플랫폼**이다.
 
 ## v1에서 출발한 문제
 
-2025.10~11 AdvICE 학회 5인 팀(백엔드 3명, 프론트엔드 2명)으로 v1을 개발했다. 백엔드와
-프론트엔드는 각각 기능을 만들었지만 실제 통합을 끝내지 못한 채 마감했다.
+2025.09~12 AdvICE 학회 5인 팀(백엔드 3명, 프론트엔드 2명)으로 v1을 개발했다. 백엔드와
+프론트엔드는 각각 기능을 만들었고, 마지막 연결 단계에서 API 불일치를 하나씩 수동으로 맞춰 기한 안에
+제출했다.
 
-마감 후 코드를 대조해 다음 원인을 확인했다.
+제출 후 코드를 대조해 다음 원인을 확인했다.
 
 - 요청 DTO의 `@JsonProperty` snake_case가 기본 필드명 매핑을 대체해 프론트의 camelCase 값이 null로 바인딩됨
 - Controller에 `@Valid`가 없어 입력 오류가 API 경계가 아닌 DB 저장 단계에서 발견됨
@@ -83,19 +84,19 @@ v1 팀원이 구현한 프론트엔드와 다른 백엔드 도메인은 개인 �
 
 ## 이력서용 요약
 
-- v1의 snake/camel 필드 불일치와 validation 누락으로 발생한 통합 실패를 진단하고, v2에서 OpenAPI 기반 TypeScript 타입 생성과 CI 계약 검사로 재발 방지
+- v1의 snake/camel 필드 불일치와 validation 누락으로 발생한 통합 문제를 진단하고, v2에서 OpenAPI 기반 TypeScript 타입 생성과 CI 계약 검사로 재발 방지
 - 신청·스터디 행의 비관적 잠금과 단일 트랜잭션으로 20개 동시 승인 × 20회에서 정원 초과 저장 0건, 강제 실패 시 전체 rollback 검증
 - 승인과 취소·수정·마감이 겹칠 때 데이터가 어긋나는 문제를 실행 순서를 고정한 테스트로 재현하고, 잠금 범위를 넓혀 해결
 - Java 21·Spring Boot·MySQL/TiDB·React 기반 서비스를 Docker Compose로 재현하고 Cloudflare Workers·Render에 배포
 
 ## 면접 1분 설명
 
-“Study Gather는 팀 프로젝트 실패를 다시 회수한 프로젝트입니다. v1에서는 백엔드와 프론트엔드를
-각자 구현했지만 요청 필드 규약과 validation이 어긋난 사실을 통합 단계에서야 발견해 마감하지
-못했습니다. 이후 코드를 대조해 원인을 찾고, v2에서는 springdoc OpenAPI를 기준으로 프론트 타입을
+“Study Gather는 팀 프로젝트에서 겪은 API 불일치 문제를 다시 설계해 해결한 프로젝트입니다. v1에서는 백엔드와 프론트엔드를
+각자 구현했지만 요청 필드 규약과 validation이 어긋난 사실을 통합 단계에서야 발견했고, 하나씩
+수동으로 맞춰 기한 안에 제출했습니다. 이후 코드를 대조해 원인을 찾고, v2에서는 springdoc OpenAPI를 기준으로 프론트 타입을
 생성하고 CI에서 계약 차이를 검사했습니다. 또한 마지막 한 자리의 동시 승인 문제를 비관적 잠금과
 단일 트랜잭션으로 처리해 20개 요청을 20회 반복한 400회 시도에서 정원 초과 저장이 없음을 검증했습니다.
-Docker와 CI를 구성하고 Cloudflare Workers, Render, TiDB까지 배포하면서 실패 원인 진단에서 재발 방지와
+Docker와 CI를 구성하고 Cloudflare Workers, Render, TiDB까지 배포하면서 문제 원인 진단에서 재발 방지와
 운영 가능한 결과까지 연결했습니다.”
 
 ## 근거 문서
@@ -106,4 +107,4 @@ Docker와 CI를 구성하고 Cloudflare Workers, Render, TiDB까지 배포하면
 - [비관적 잠금 ADR](adr/0001-pessimistic-locking-for-study-approval.md)
 - [성능 측정](PERFORMANCE_TEST.md)
 - [증거 목록](EVIDENCE.md)
-- [v1 통합 실패 분석](V1_INTEGRATION_FAILURE.md)
+- [v1 통합 문제 분석](V1_INTEGRATION_FAILURE.md)
