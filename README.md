@@ -24,7 +24,7 @@ v2는 v1 코드를 복사하지 않고 확인된 문제를 다시 설계하고 �
 - 비관적 잠금과 트랜잭션을 이용한 동시 승인 제어
 - Docker Compose, healthcheck, CORS, correlation ID 운영 기반
 
-상세 분석은 [V1 통합 실패 분석](docs/V1_INTEGRATION_FAILURE.md), 실제 진행 상태는
+상세 분석은 [V1 통합 문제 분석](docs/V1_INTEGRATION_FAILURE.md), 실제 진행 상태는
 [개발 진행 현황](docs/DEVELOPMENT_PROGRESS.md)에서 확인할 수 있습니다.
 
 ## 현재 진행 상태
