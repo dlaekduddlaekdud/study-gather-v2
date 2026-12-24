@@ -48,6 +48,12 @@ jobs:
           distribution: temurin
           java-version: '21'
           cache: gradle
+          # API Contract와 캐시 키가 같으면 테스트 라이브러리가 빠진 캐시를 받게 되므로 ci.yml을 더해 키를 분리한다.
+          cache-dependency-path: |
+            backend/build.gradle
+            backend/settings.gradle
+            backend/gradle/wrapper/gradle-wrapper.properties
+            .github/workflows/ci.yml
 
       - name: 백엔드 테스트 및 빌드
         run: ./gradlew clean build --no-daemon
