@@ -80,9 +80,9 @@ describe('첫 접속 서버 준비', () => {
     const { waitForServer } = await import('./serverAvailability')
     const outcome = waitForServer().catch((error: unknown) => error)
 
-    await vi.advanceTimersByTimeAsync(120_000)
+    await vi.advanceTimersByTimeAsync(300_000)
     expect(await outcome).toBeInstanceOf(Error)
-    expect(requestedAt).toEqual([0, 3, 9, 21, 45, 75, 105])
+    expect(requestedAt).toEqual([0, 3, 9, 21, 45, 75, 105, 135, 165, 195, 225, 255, 285])
   })
 
   it('응답이 늦어도 1분까지는 요청을 끊지 않고 기다린다', async () => {
@@ -101,13 +101,13 @@ describe('첫 접속 서버 준비', () => {
     expect(fetchMock).toHaveBeenCalledTimes(1)
   })
 
-  it('네트워크 오류가 지속되면 2분 안에 종료하고 이후 다시 연결할 수 있다', async () => {
+  it('네트워크 오류가 지속되면 5분 안에 종료하고 이후 다시 연결할 수 있다', async () => {
     const fetchMock = vi.fn().mockRejectedValue(new TypeError('Failed to fetch'))
     vi.stubGlobal('fetch', fetchMock)
     const { waitForServer, getServerStatus } = await import('./serverAvailability')
     const outcome = waitForServer().catch((error: unknown) => error)
 
-    await vi.advanceTimersByTimeAsync(120_000)
+    await vi.advanceTimersByTimeAsync(300_000)
     expect(await outcome).toBeInstanceOf(Error)
     expect(getServerStatus()).toBe('error')
     expect(vi.getTimerCount()).toBe(0)
@@ -153,7 +153,7 @@ describe('첫 접속 서버 준비', () => {
     expect(vi.getTimerCount()).toBe(0)
   })
 
-  it('준비 확인 요청이 멈춰도 각 요청을 취소하고 전체 대기는 2분 안에 끝낸다', async () => {
+  it('준비 확인 요청이 멈춰도 각 요청을 취소하고 전체 대기는 5분 안에 끝낸다', async () => {
     const fetchMock = vi.fn().mockImplementation((_url: string, options: RequestInit) => {
       return new Promise<Response>((_resolve, reject) => {
         options.signal?.addEventListener('abort', () => reject(options.signal?.reason), { once: true })
@@ -163,7 +163,7 @@ describe('첫 접속 서버 준비', () => {
     const { waitForServer, getServerStatus } = await import('./serverAvailability')
     const outcome = waitForServer().catch((error: unknown) => error)
 
-    await vi.advanceTimersByTimeAsync(120_000)
+    await vi.advanceTimersByTimeAsync(300_000)
     expect(await outcome).toBeInstanceOf(Error)
     expect(getServerStatus()).toBe('error')
     expect(fetchMock.mock.calls.every(([, options]) => options.signal.aborted)).toBe(true)
@@ -189,7 +189,7 @@ describe('첫 접속 서버 준비', () => {
     const outcome = apiRequest('/api/auth/signup', { method: 'POST', body: { email: 'demo' } })
       .catch((error: unknown) => error)
 
-    await vi.advanceTimersByTimeAsync(120_000)
+    await vi.advanceTimersByTimeAsync(300_000)
     expect(await outcome).toMatchObject({ name: 'ApiError', status: 503 })
     expect(fetchMock.mock.calls.every(([url, options]) =>
       url.endsWith('/api/studies') && options.method === undefined,

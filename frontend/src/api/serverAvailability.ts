@@ -3,6 +3,8 @@ import { fetchJson } from './http'
 type ServerStatus = 'idle' | 'checking' | 'waking' | 'ready' | 'error'
 
 const CHECK_TIMEOUT_MS = 60_000
+// 무료 서버 기동이 3분을 넘기도 해, 켜지는 중에 오류로 안내하지 않도록 여유를 둔다.
+const SERVER_WAIT_LIMIT_MS = 300_000
 const MIN_RETRY_DELAY_MS = 3_000
 const MAX_RETRY_DELAY_MS = 30_000
 
@@ -45,7 +47,7 @@ async function checkServer(): Promise<void> {
   const noticeTimer = setTimeout(() => {
     if (status === 'checking') updateStatus('waking')
   }, 5_000)
-  const deadline = Date.now() + 120_000
+  const deadline = Date.now() + SERVER_WAIT_LIMIT_MS
 
   try {
     while (Date.now() < deadline) {

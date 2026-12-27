@@ -27,8 +27,8 @@ afterEach(() => {
 })
 
 describe('서버 기동 중 스터디 목록 조회', () => {
-  it('서버 기동이 2분을 넘겨도 준비되면 목록을 반환한다', async () => {
-    const readyAt = Date.now() + 200_000
+  it('서버 기동이 5분을 넘겨도 준비되면 목록을 반환한다', async () => {
+    const readyAt = Date.now() + 380_000
     const fetchMock = vi.fn().mockImplementation(async () => {
       if (Date.now() < readyAt) throw new TypeError('Failed to fetch')
       return studiesResponse()
@@ -39,12 +39,12 @@ describe('서버 기동 중 스터디 목록 조회', () => {
     const outcome = loadOpenStudies(new AbortController().signal)
       .catch((error: unknown) => error)
 
-    await vi.advanceTimersByTimeAsync(130_000)
+    await vi.advanceTimersByTimeAsync(310_000)
     expect(getServerStatus()).toBe('error')
     await vi.advanceTimersByTimeAsync(100_000)
     expect(await outcome).toEqual([study])
-    // 2분이 지난 뒤에도 짧은 간격으로 되돌아가지 않아야 한다.
-    expect(fetchMock.mock.calls.length).toBeLessThanOrEqual(12)
+    // 5분이 지난 뒤에도 짧은 간격으로 되돌아가지 않아야 한다.
+    expect(fetchMock.mock.calls.length).toBeLessThanOrEqual(18)
     expect(getServerStatus()).toBe('ready')
     expect(vi.getTimerCount()).toBe(0)
   })
