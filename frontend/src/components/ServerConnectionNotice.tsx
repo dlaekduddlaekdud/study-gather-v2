@@ -8,7 +8,7 @@ export function ServerConnectionNotice() {
     return (
       <aside className="server-notice" role="status">
         <strong>서버에 연결하고 있어요.</strong>
-        <p>무료 서버를 시작하는 첫 접속은 약 1분 걸릴 수 있어요. 준비되면 자동으로 이어집니다.</p>
+        <p>무료 서버를 시작하는 첫 접속은 3분 이상 걸릴 수 있어요. 준비되면 자동으로 이어집니다.</p>
       </aside>
     )
   }
